@@ -322,3 +322,16 @@ table.board { width: 100%; border-collapse: collapse; min-width: 720px; }
   .seek-row { grid-template-columns: 36px minmax(0, 1fr) 36px; }
   body { overflow-x: hidden; }
 }
+
+@media (max-width: 640px) {
+  .top-inner { padding: 8px 0; gap: 8px; }
+  main { padding-top: 14px; }
+  .hero { padding: 14px; gap: 12px; }
+  .hero-art { width: 132px; }
+  .player { margin-top: 12px; padding: 10px; }
+}
+
+.host-chip { white-space: nowrap; }
+@media (max-width: 640px) {
+  .host-chip { font-size: 10px; padding: 3px 6px; left: 6px; right: 6px; text-align: center; }
+}
