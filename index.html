@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromptedNow — Daily AI News Desk</title>
+  <meta name="description" content="PromptedNow is Omegatron's daily AI news desk: the morning podcast, what's rising, the AI software leaderboard, and what people are building." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="assets/omegatron-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#podcast">Skip to podcast</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" id="top">
+        <picture>
+          <source srcset="assets/omegatron-avatar.webp" type="image/webp" />
+          <img src="assets/omegatron-avatar.jpg" alt="" width="36" height="36" />
+        </picture>
+        <span class="wordmark">PROMPTEDNOW</span>
+        <span class="domain">promptednow.com</span>
+      </a>
+      <div class="live" id="live-pill">LIVE · Updated Sun, Dec 27, 2026</div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#podcast">Podcast</a>
+        <a href="#rising">What's Rising</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#building">Building</a>
+        <a href="#stories">Today's Stories</a>
+        <a href="#reddit">Reddit Pulse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero card" id="podcast" aria-labelledby="podcast-title">
+      <div class="hero-art">
+        <picture>
+          <source srcset="assets/omegatron-avatar.webp" type="image/webp" />
+          <img id="hero-avatar" src="assets/omegatron-avatar.jpg" alt="Omegatron, dark glossy visor with glowing white eyes" width="280" height="280" />
+        </picture>
+        <div class="host-chip">Hosted by Omegatron</div>
+      </div>
+      <div class="hero-body">
+        <p class="eyebrow">Daily Omegatron podcast</p>
+        <div class="title-row">
+          <h1 id="podcast-title">Daily Brief · Dec 27, 2026</h1>
+          <span class="badge" id="duration-badge">1:18</span>
+        </div>
+        <p class="lede" id="podcast-note">Preview clip in Omegatron's approved Helix voice.</p>
+
+        <div class="player" id="player">
+          <audio id="audio" preload="metadata" src="assets/daily-brief.mp3"></audio>
+          <button class="play" id="play" type="button" aria-label="Play daily brief">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
+          </button>
+          <div class="player-main">
+            <div class="seek-row">
+              <span class="time" id="t-now">0:00</span>
+              <input class="seek" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+              <span class="time" id="t-total">1:18</span>
+            </div>
+            <div class="player-tools">
+              <div class="viz" id="viz" aria-hidden="true"></div>
+              <div class="speeds" role="group" aria-label="Playback speed">
+                <button type="button" class="speed is-on" data-speed="1">1x</button>
+                <button type="button" class="speed" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed" data-speed="1.5">1.5x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="notes" id="notes">
+          <summary>Show notes &amp; chapters</summary>
+          <div class="notes-grid">
+            <ol id="chapters" class="chapters"></ol>
+            <ul id="show-notes" class="show-notes"></ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis" aria-label="Live analytics"></section>
+
+    <section class="card block" id="rising">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Measured daily</p>
+          <h2>What's Rising</h2>
+          <p class="sub" id="rising-sub">AI repos ranked by 7-day star gain.</p>
+        </div>
+        <div class="seg" id="rising-tabs" role="tablist" aria-label="What's Rising views">
+          <button type="button" class="is-on" data-rising="repos">Rising Repos</button>
+          <button type="button" data-rising="yesterday">Since Yesterday</button>
+          <button type="button" data-rising="new">New Models</button>
+        </div>
+      </div>
+      <div id="rising-body"></div>
+    </section>
+
+    <section class="card block" id="leaderboard">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Software &amp; models</p>
+          <h2>Top Trending AI Software &amp; Models</h2>
+          <p class="sub">Models by OpenRouter 7-day tokens, repos by GitHub stars, listed apps by people this week. Search and sort the board.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr">Search leaderboard</span>
+          <input id="lb-search" type="search" placeholder="Search models, repos, apps" />
+        </label>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="lb-sort">
+            <option value="rank">Rank</option>
+            <option value="metric">Metric</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+        <div class="seg" id="lb-filters" role="group" aria-label="Leaderboard category">
+          <button type="button" class="is-on" data-cat="All">All</button>
+          <button type="button" data-cat="Models">Models</button>
+          <button type="button" data-cat="Coding">Coding</button>
+          <button type="button" data-cat="Agents">Agents</button>
+          <button type="button" data-cat="Open Source">Open Source</button>
+          <button type="button" data-cat="Tools">Tools</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="board">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Momentum</th>
+              <th class="num">Metric</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+      <p class="fine" id="lb-count"></p>
+    </section>
+
+    <section class="card block" id="building">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Shipped this week</p>
+          <h2>What People Are Building</h2>
+          <p class="sub">Real projects from GitHub's rising AI repos, Show HN, r/ClaudeAI, and r/MachineLearning.</p>
+        </div>
+        <div class="seg" id="build-filters" role="group" aria-label="Build source"></div>
+      </div>
+      <div class="build-grid" id="build-grid"></div>
+    </section>
+
+    <section class="card block" id="stories">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">AI News Desk</p>
+          <h2>Today's Top AI News Stories</h2>
+          <p class="sub">Sunday, Dec 27, 2026 · sourced stories with builder angles.</p>
+        </div>
+        <div class="seg" id="story-filters" role="group" aria-label="Story category"></div>
+      </div>
+      <div class="story-grid" id="story-grid"></div>
+    </section>
+
+    <section class="card block" id="reddit">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h2>Reddit Pulse</h2>
+          <p class="sub">What r/LocalLLaMA, r/ClaudeAI, r/OpenAI, and nearby threads are buzzing about.</p>
+        </div>
+      </div>
+      <div class="pulse-grid" id="pulse-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><strong>PROMPTEDNOW</strong> · promptednow.com · An Omega Made It daily desk, hosted by Omegatron.</p>
+    <p id="attribution"></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
