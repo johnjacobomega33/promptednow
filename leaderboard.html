@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Leaderboard — PromptedNow</title>
+  <meta name="description" content="The full PromptedNow leaderboard of trending AI software, models, repos, and apps." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="assets/omegatron-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="leaderboard">
+  <a class="skip" href="#leaderboard">Skip to leaderboard</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html">
+        <picture>
+          <source srcset="assets/omegatron-avatar.webp" type="image/webp" />
+          <img src="assets/omegatron-avatar.jpg" alt="" width="36" height="36" />
+        </picture>
+        <span class="wordmark">PROMPTEDNOW</span>
+        <span class="domain">promptednow.com</span>
+      </a>
+      <div class="live" id="live-pill">LIVE · Updated Sun, Dec 27, 2026</div>
+      <nav class="nav" aria-label="Sections">
+        <a href="index.html#podcast">Podcast</a>
+        <a href="index.html#rising">What's Rising</a>
+        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="index.html#stories">Today's Stories</a>
+        <a href="index.html#building">Building</a>
+        <a href="index.html#reddit">Reddit Pulse</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="back-row"><a class="back-link" href="index.html">← Back to PromptedNow</a></p>
+
+    <section class="card block" id="leaderboard">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Software &amp; models</p>
+          <h1 class="page-title">Top Trending AI Software &amp; Models</h1>
+          <p class="sub">The full board. Models by OpenRouter 7-day tokens, repos by GitHub stars, listed apps by people this week. Search, filter, and sort.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr">Search leaderboard</span>
+          <input id="lb-search" type="search" placeholder="Search models, repos, apps" />
+        </label>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="lb-sort">
+            <option value="rank">Rank</option>
+            <option value="metric">Metric</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+        <div class="seg" id="lb-filters" role="group" aria-label="Leaderboard category">
+          <button type="button" class="is-on" data-cat="All">All</button>
+          <button type="button" data-cat="Models">Models</button>
+          <button type="button" data-cat="Coding">Coding</button>
+          <button type="button" data-cat="Agents">Agents</button>
+          <button type="button" data-cat="Open Source">Open Source</button>
+          <button type="button" data-cat="Tools">Tools</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="board">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th class="col-cat">Category</th>
+              <th class="col-move">Momentum</th>
+              <th class="num">Metric</th>
+              <th class="col-open"></th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+      <p class="fine" id="lb-count"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><strong>PROMPTEDNOW</strong> · promptednow.com · An Omega Made It daily desk, hosted by Omegatron.</p>
+    <p id="attribution"></p>
+    <p><a class="back-link" href="index.html">← Back to PromptedNow</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

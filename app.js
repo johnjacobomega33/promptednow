@@ -95,22 +95,49 @@ function renderKpis(kpis) {
 function renderRising(data, tab) {
   const body = $("#rising-body");
   if (tab === "repos") {
-    const max = Math.max(...data.repos.map((r) => r.gain7d || 0), 1);
-    body.innerHTML = "<div class=\"bars\">" + data.repos.map((r) => {
-      const pct = Math.max(4, Math.round(((r.gain7d || 0) / max) * 100));
+    const repos = (data.repos || []).slice(0, 6);
+    body.innerHTML = "<div class=\"rise-grid\">" + repos.map((r) => {
       const move = r.movementLabel ? " · " + r.movementLabel : "";
-      return "<div class=\"bar-row\"><div class=\"rank\">#" + r.rank + "</div><div class=\"bar-name\"><a href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.name) + "</a><small>" + esc((r.language || "") + " · " + (r.starsPerDay || 0).toLocaleString() + " stars/day" + move) + "</small></div><div class=\"track\"><span style=\"width:" + pct + "%\"></span></div><div class=\"delta\">" + esc(r.metricDisplay) + "</div></div>";
+      const meta = (r.language || "") + " · " + (r.starsPerDay || 0).toLocaleString() + " stars/day" + move;
+      return "<div class=\"rise-item\"><div class=\"rank\">#" + esc(r.rank) + "</div><div class=\"rise-name\"><a href=\"" + esc(r.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r.name) + "</a><small>" + esc(meta) + "</small></div><div class=\"delta\">" + esc(r.metricDisplay) + "</div></div>";
     }).join("") + "</div>";
     return;
   }
-  const rows = tab === "yesterday" ? data.sinceYesterday : data.newModels;
-  body.innerHTML = "<div class=\"rows\">" + rows.map((r) => (
-    "<div class=\"row\"><span class=\"pill\">" + esc(r.kind || r.date) + "</span><div><strong>" + esc(r.title) + "</strong><div class=\"sub\">" + esc(r.detail) + "</div></div><span class=\"pill " + moveClass(r.badge) + "\">" + esc(r.badge || "") + "</span></div>"
+  const rows = (tab === "yesterday" ? data.sinceYesterday : data.newModels) || [];
+  body.innerHTML = "<div class=\"rise-grid\">" + rows.map((r) => (
+    "<div class=\"rise-item rise-item-alt\"><span class=\"pill\">" + esc(r.kind || r.date) + "</span><div class=\"rise-name\"><strong>" + esc(r.title) + "</strong><small>" + esc(r.detail) + "</small></div>" + (r.badge ? "<span class=\"pill " + moveClass(r.badge) + "\">" + esc(r.badge) + "</span>" : "") + "</div>"
   )).join("") + "</div>";
 }
 
 function tagsOf(item) {
   return item.tags && item.tags.length ? item.tags : [item.category];
+}
+
+function defaultLeaderboardOrder(items) {
+  return items.slice().sort((a, b) => {
+    const ak = a.kind === "model" ? 0 : a.kind === "repo" ? 1 : 2;
+    const bk = b.kind === "model" ? 0 : b.kind === "repo" ? 1 : 2;
+    if (ak !== bk) return ak - bk;
+    return (a.rank || 999) - (b.rank || 999);
+  });
+}
+
+function leaderboardRow(item, shownRank) {
+  const tags = tagsOf(item).map((t) => "<span class=\"pill\">" + esc(t) + "</span>").join(" ");
+  const move = item.movementLabel
+    ? "<span class=\"pill " + moveClass(item.movementLabel) + "\">" + esc(item.movementLabel) + "</span>"
+    : "<span class=\"pill\">—</span>";
+  return "<tr><td class=\"rank\">" + shownRank + "</td><td><div class=\"name\">" + esc(item.name) + "</div><div class=\"desc\">" + esc(item.owner) + " · " + esc(item.description) + "</div></td><td class=\"col-cat\">" + tags + "</td><td class=\"col-move\">" + move + "</td><td class=\"num\">" + esc(item.metricDisplay) + "<div class=\"desc\">" + esc(item.metricLabel) + "</div></td><td class=\"col-open\"><a class=\"open\" href=\"" + esc(item.url) + "\" target=\"_blank\" rel=\"noopener\">Open</a></td></tr>";
+}
+
+function renderHomeLeaderboard(items) {
+  const ordered = defaultLeaderboardOrder(items);
+  const rows = ordered.slice(0, 10);
+  $("#lb-body").innerHTML = rows.map((item, i) => leaderboardRow(item, i + 1)).join("") || "<tr><td colspan=\"6\">No entries.</td></tr>";
+  const label = "View all " + items.length + " tools & models →";
+  document.querySelectorAll("[data-lb-all]").forEach((el) => { el.textContent = label; });
+  const count = $("#lb-count");
+  if (count) count.textContent = "Showing the top " + rows.length + " of " + items.length + ".";
 }
 
 function renderLeaderboard(items, state) {
@@ -121,23 +148,29 @@ function renderLeaderboard(items, state) {
     if (!q) return true;
     return [item.name, item.owner, item.description, item.category, ...(tags || [])].join(" ").toLowerCase().includes(q);
   });
-  rows = rows.slice().sort((a, b) => {
-    if (state.sort === "name") return a.name.localeCompare(b.name);
-    if (state.sort === "metric") return (b.metricValue || 0) - (a.metricValue || 0);
-    const ak = a.kind === "model" ? 0 : a.kind === "repo" ? 1 : 2;
-    const bk = b.kind === "model" ? 0 : b.kind === "repo" ? 1 : 2;
-    if (ak !== bk) return ak - bk;
-    return (a.rank || 999) - (b.rank || 999);
+  if (state.sort === "name") {
+    rows = rows.slice().sort((a, b) => a.name.localeCompare(b.name));
+  } else if (state.sort === "metric") {
+    rows = rows.slice().sort((a, b) => (b.metricValue || 0) - (a.metricValue || 0));
+  } else {
+    rows = defaultLeaderboardOrder(rows);
+  }
+  $("#lb-body").innerHTML = rows.map((item, i) => leaderboardRow(item, i + 1)).join("") || "<tr><td colspan=\"6\">No matches.</td></tr>";
+  $("#lb-count").textContent = rows.length + " of " + items.length + " entries shown. Default order lists models by usage rank, then rising repos, then listed apps.";
+}
+
+function bindLeaderboardControls(items) {
+  const lb = { q: "", cat: "All", sort: "rank" };
+  renderLeaderboard(items, lb);
+  $("#lb-search").addEventListener("input", (e) => { lb.q = e.target.value; renderLeaderboard(items, lb); });
+  $("#lb-sort").addEventListener("change", (e) => { lb.sort = e.target.value; renderLeaderboard(items, lb); });
+  $("#lb-filters").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    lb.cat = btn.dataset.cat;
+    [...$("#lb-filters").children].forEach((b) => b.classList.toggle("is-on", b === btn));
+    renderLeaderboard(items, lb);
   });
-  $("#lb-body").innerHTML = rows.map((item, i) => {
-    const shownRank = i + 1;
-    const tags = tagsOf(item).map((t) => "<span class=\"pill\">" + esc(t) + "</span>").join(" ");
-    const move = item.movementLabel
-      ? "<span class=\"pill " + moveClass(item.movementLabel) + "\">" + esc(item.movementLabel) + "</span>"
-      : "<span class=\"pill\">—</span>";
-    return "<tr><td class=\"rank\">" + shownRank + "</td><td><div class=\"name\">" + esc(item.name) + "</div><div class=\"desc\">" + esc(item.owner) + " · " + esc(item.description) + "</div></td><td>" + tags + "</td><td>" + move + "</td><td class=\"num\">" + esc(item.metricDisplay) + "<div class=\"desc\">" + esc(item.metricLabel) + "</div></td><td><a class=\"open\" href=\"" + esc(item.url) + "\" target=\"_blank\" rel=\"noopener\">Open</a></td></tr>";
-  }).join("") || "<tr><td colspan=\"6\">No matches.</td></tr>";
-  $("#lb-count").textContent = rows.length + " entries shown. Default order lists models by usage rank, then rising repos, then listed apps.";
 }
 
 function renderBuilds(builds, source) {
@@ -163,12 +196,20 @@ function renderPulse(items) {
 async function main() {
   const res = await fetch("data/today.json");
   const data = await res.json();
-  $("#live-pill").textContent = data.site.updatedLabel;
+  const page = document.body.dataset.page || "home";
+
+  if ($("#live-pill")) $("#live-pill").textContent = data.site.updatedLabel;
+  if ($("#attribution")) $("#attribution").textContent = data.attribution;
+
+  if (page === "leaderboard") {
+    bindLeaderboardControls(data.leaderboard || []);
+    return;
+  }
+
   $("#podcast-title").textContent = data.podcast.title;
   $("#podcast-note").textContent = data.podcast.note;
   $("#duration-badge").textContent = data.podcast.durationLabel;
-  $("#attribution").textContent = data.attribution;
-  $("#rising-sub").textContent = "AI repos ranked by stars gained, " + data.rising.window + ". Source: whatstrending.ai.";
+  $("#rising-sub").textContent = "Top rising AI repos by stars gained, " + data.rising.window + ".";
 
   setupPlayer(data.podcast);
   renderKpis(data.kpis);
@@ -183,17 +224,7 @@ async function main() {
     renderRising(data.rising, risingTab);
   });
 
-  const lb = { q: "", cat: "All", sort: "rank" };
-  renderLeaderboard(data.leaderboard, lb);
-  $("#lb-search").addEventListener("input", (e) => { lb.q = e.target.value; renderLeaderboard(data.leaderboard, lb); });
-  $("#lb-sort").addEventListener("change", (e) => { lb.sort = e.target.value; renderLeaderboard(data.leaderboard, lb); });
-  $("#lb-filters").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-cat]");
-    if (!btn) return;
-    lb.cat = btn.dataset.cat;
-    [...$("#lb-filters").children].forEach((b) => b.classList.toggle("is-on", b === btn));
-    renderLeaderboard(data.leaderboard, lb);
-  });
+  renderHomeLeaderboard(data.leaderboard || []);
 
   const sources = ["All", "r/ClaudeAI", "r/MachineLearning", "GitHub", "Show HN"];
   $("#build-filters").innerHTML = sources.map((s, i) => "<button type=\"button\" data-source=\"" + esc(s) + "\"" + (i === 0 ? " class=\"is-on\"" : "") + ">" + esc(s) + "</button>").join("");

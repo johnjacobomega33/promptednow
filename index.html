@@ -29,8 +29,8 @@
         <a href="#podcast">Podcast</a>
         <a href="#rising">What's Rising</a>
         <a href="#leaderboard">Leaderboard</a>
-        <a href="#building">Building</a>
         <a href="#stories">Today's Stories</a>
+        <a href="#building">Building</a>
         <a href="#reddit">Reddit Pulse</a>
       </nav>
     </div>
@@ -51,7 +51,7 @@
           <h1 id="podcast-title">Daily Brief · Dec 27, 2026</h1>
           <span class="badge" id="duration-badge">1:18</span>
         </div>
-        <p class="lede" id="podcast-note">Preview clip in Omegatron's approved Helix voice.</p>
+        <p class="lede" id="podcast-note">Omegatron looks back at a wild year in AI, the money and the math behind it, and three things worth watching today.</p>
 
         <div class="player" id="player">
           <audio id="audio" preload="metadata" src="assets/daily-brief.mp3"></audio>
@@ -109,59 +109,29 @@
         <div>
           <p class="eyebrow">Software &amp; models</p>
           <h2>Top Trending AI Software &amp; Models</h2>
-          <p class="sub">Models by OpenRouter 7-day tokens, repos by GitHub stars, listed apps by people this week. Search and sort the board.</p>
+          <p class="sub">Top 10 today. Models by OpenRouter 7-day tokens, then rising repos and listed apps.</p>
         </div>
-      </div>
-      <div class="toolbar">
-        <label class="search">
-          <span class="sr">Search leaderboard</span>
-          <input id="lb-search" type="search" placeholder="Search models, repos, apps" />
-        </label>
-        <label class="sort">
-          <span>Sort</span>
-          <select id="lb-sort">
-            <option value="rank">Rank</option>
-            <option value="metric">Metric</option>
-            <option value="name">Name</option>
-          </select>
-        </label>
-        <div class="seg" id="lb-filters" role="group" aria-label="Leaderboard category">
-          <button type="button" class="is-on" data-cat="All">All</button>
-          <button type="button" data-cat="Models">Models</button>
-          <button type="button" data-cat="Coding">Coding</button>
-          <button type="button" data-cat="Agents">Agents</button>
-          <button type="button" data-cat="Open Source">Open Source</button>
-          <button type="button" data-cat="Tools">Tools</button>
-        </div>
+        <a class="text-link" id="lb-all-head" data-lb-all href="leaderboard.html">View all tools &amp; models →</a>
       </div>
       <div class="table-wrap">
-        <table class="board">
+        <table class="board compact">
           <thead>
             <tr>
               <th>#</th>
               <th>Name</th>
-              <th>Category</th>
-              <th>Momentum</th>
+              <th class="col-cat">Category</th>
+              <th class="col-move">Momentum</th>
               <th class="num">Metric</th>
-              <th></th>
+              <th class="col-open"></th>
             </tr>
           </thead>
           <tbody id="lb-body"></tbody>
         </table>
       </div>
-      <p class="fine" id="lb-count"></p>
-    </section>
-
-    <section class="card block" id="building">
-      <div class="block-head">
-        <div>
-          <p class="eyebrow">Shipped this week</p>
-          <h2>What People Are Building</h2>
-          <p class="sub">Real projects from GitHub's rising AI repos, Show HN, r/ClaudeAI, and r/MachineLearning.</p>
-        </div>
-        <div class="seg" id="build-filters" role="group" aria-label="Build source"></div>
+      <div class="board-foot">
+        <p class="fine" id="lb-count"></p>
+        <a class="text-link" id="lb-all-foot" data-lb-all href="leaderboard.html">View all tools &amp; models →</a>
       </div>
-      <div class="build-grid" id="build-grid"></div>
     </section>
 
     <section class="card block" id="stories">
@@ -174,6 +144,18 @@
         <div class="seg" id="story-filters" role="group" aria-label="Story category"></div>
       </div>
       <div class="story-grid" id="story-grid"></div>
+    </section>
+
+    <section class="card block" id="building">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">Shipped this week</p>
+          <h2>What People Are Building</h2>
+          <p class="sub">Real projects from GitHub's rising AI repos, Show HN, r/ClaudeAI, and r/MachineLearning.</p>
+        </div>
+        <div class="seg" id="build-filters" role="group" aria-label="Build source"></div>
+      </div>
+      <div class="build-grid" id="build-grid"></div>
     </section>
 
     <section class="card block" id="reddit">
