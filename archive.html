@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#060709" />
+  <title>PromptedNow · Archive</title>
+  <meta name="description" content="The PromptedNow archive: every Omegatron podcast, daily brief, and weekly recap, with audio and the stories from that edition." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/omegatron-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="archive.css" />
+</head>
+<body data-view="all">
+  <a class="skip" href="#editions">Skip to archive</a>
+  <header class="cmd" id="cmd">
+    <div class="cmd-in">
+      <a class="brand" href="archive.html" aria-label="PromptedNow archive">
+        <img class="brand-avatar" src="assets/omegatron-avatar.jpg" alt="Omegatron" width="30" height="30" />
+        <span class="brand-name">PROMPTEDNOW</span>
+        <span class="brand-badge">ARCHIVE</span>
+      </a>
+      <span class="live" id="live-pill"><i class="dot" aria-hidden="true"></i><span id="live-text">ARCHIVE</span></span>
+      <nav class="cmd-links" aria-label="Other views">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Classic</a>
+        <a href="leaderboard.html" id="nav-all"><span class="long">All 34 Rankings</span><span class="short">All 34</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="archive" id="main">
+    <section class="intro panel" aria-labelledby="archive-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Past editions &amp; podcasts</p>
+        <h1 id="archive-title">Archive</h1>
+        <p class="intro-note">Every Omegatron podcast, daily brief, and weekly recap stays here — play the audio and reopen the stories from that edition.</p>
+      </div>
+      <dl class="intro-stats" id="intro-stats">
+        <div><dt>Editions</dt><dd class="mono" id="stat-editions">—</dd></div>
+        <div><dt>Podcasts</dt><dd class="mono" id="stat-podcasts">—</dd></div>
+        <div><dt>Weekly recaps</dt><dd class="mono" id="stat-weekly">—</dd></div>
+        <div><dt>Latest</dt><dd class="mono" id="stat-latest">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="library panel" id="podcasts" aria-labelledby="library-title">
+      <div class="library-head">
+        <div>
+          <p class="eyebrow">Podcast library</p>
+          <h2 id="library-title">All previous podcasts</h2>
+        </div>
+        <a class="library-jump" href="#podcasts" id="open-podcasts">Open playlist →</a>
+      </div>
+      <p class="library-note">Every archived episode, with play, duration, date, and chapters. Audio only.</p>
+      <div class="playlist" id="library-preview"></div>
+    </section>
+
+    <section class="controls panel" aria-label="Archive filters">
+      <div class="seg" role="tablist" aria-label="Edition type">
+        <button type="button" role="tab" id="tab-all" data-filter="all" class="is-on" aria-selected="true">All <span class="count mono" id="count-all">0</span></button>
+        <button type="button" role="tab" id="tab-podcasts" data-filter="podcasts" aria-selected="false">Podcasts <span class="count mono" id="count-podcasts">0</span></button>
+        <button type="button" role="tab" id="tab-daily" data-filter="daily" aria-selected="false"><span class="long">Daily Briefs</span><span class="short">Daily</span> <span class="count mono" id="count-daily">0</span></button>
+        <button type="button" role="tab" id="tab-weekly" data-filter="weekly" aria-selected="false"><span class="long">Weekly Recaps</span><span class="short">Weekly</span> <span class="count mono" id="count-weekly">0</span></button>
+      </div>
+      <label class="search">
+        <span class="sr-only">Search the archive</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16.5 20.5 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search titles, stories, categories, repos" autocomplete="off" />
+      </label>
+    </section>
+
+    <p class="result-line mono" id="result-line" aria-live="polite"></p>
+    <section class="editions" id="editions" aria-live="polite"></section>
+  </main>
+
+  <footer class="foot">
+    <p><strong>PROMPTEDNOW</strong> · promptednow.com · An Omega Made It daily desk, hosted by Omegatron.</p>
+    <span class="foot-links"><a href="dashboard.html">Dashboard</a> · <a href="index.html">Classic View</a> · <a href="#podcasts">Podcasts</a> · Archive</span>
+  </footer>
+  <script src="archive.js"></script>
+</body>
+</html>
