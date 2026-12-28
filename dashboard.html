@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="dashboard.css" />
 </head>
-<body>
+<body data-feed="stories">
   <header class="cmd" id="cmd">
     <div class="cmd-in">
       <a class="brand" href="dashboard.html" aria-label="PromptedNow dashboard">
@@ -121,13 +121,21 @@
           <button type="button" role="tab" id="tab-builds" aria-controls="feed-builds" aria-selected="false" data-feed="builds">What People Are Building <span class="count mono" id="c-builds">6</span></button>
           <button type="button" role="tab" id="tab-reddit" aria-controls="feed-reddit" aria-selected="false" data-feed="reddit">Reddit Pulse <span class="count mono" id="c-reddit">6</span></button>
         </div>
-        <span class="feed-hint" id="feed-hint">Top 6 · builder takeaways</span>
+        <span class="feed-hint" id="feed-hint">Full summaries · builder angles</span>
       </div>
-      <div class="feed-view" id="feed-stories" role="tabpanel" aria-labelledby="tab-stories"><ol class="rows" id="stories"></ol></div>
+      <div class="feed-view" id="feed-stories" role="tabpanel" aria-labelledby="tab-stories">
+        <div class="story-tools">
+          <div class="chips" id="story-filters" role="group" aria-label="Story category"></div>
+          <span class="story-shown mono" id="story-shown"></span>
+        </div>
+        <div class="story-grid" id="stories"></div>
+        <button class="story-more" id="story-more" type="button" hidden>Show all stories</button>
+      </div>
       <div class="feed-view" id="feed-builds" role="tabpanel" aria-labelledby="tab-builds" hidden><ol class="rows" id="builds"></ol></div>
       <div class="feed-view" id="feed-reddit" role="tabpanel" aria-labelledby="tab-reddit" hidden><ol class="rows" id="reddit"></ol></div>
     </section>
 
+    <div class="rail" id="rail">
     <section class="panel board" aria-labelledby="board-title">
       <div class="panel-head">
         <h2 id="board-title" class="panel-title"><span class="sq" aria-hidden="true"></span>Top 10 Leaderboard</h2>
@@ -141,6 +149,40 @@
       <ol class="lb" id="lb"></ol>
       <a class="board-foot" href="leaderboard.html" id="board-foot">Open full 34-item leaderboard →</a>
     </section>
+
+    <section class="panel side" aria-labelledby="since-title">
+      <div class="panel-head">
+        <h2 id="since-title" class="panel-title"><span class="sq sq-em" aria-hidden="true"></span>Since Yesterday</h2>
+        <span class="side-note mono">rank moves</span>
+      </div>
+      <ul class="side-list" id="since"></ul>
+    </section>
+
+    <section class="panel side" aria-labelledby="new-title">
+      <div class="panel-head">
+        <h2 id="new-title" class="panel-title"><span class="sq" aria-hidden="true"></span>New Models</h2>
+        <span class="side-note mono">recently added</span>
+      </div>
+      <ul class="side-list" id="newmodels"></ul>
+    </section>
+
+    <section class="panel side rail-extra" aria-labelledby="rail-reddit-title">
+      <div class="panel-head">
+        <h2 id="rail-reddit-title" class="panel-title"><span class="sq sq-amber" aria-hidden="true"></span>Reddit Pulse</h2>
+        <span class="side-note mono">top threads</span>
+      </div>
+      <ol class="rail-rows" id="rail-reddit"></ol>
+    </section>
+
+
+    <section class="panel side rail-extra rail-builds" aria-labelledby="rail-builds-title">
+      <div class="panel-head">
+        <h2 id="rail-builds-title" class="panel-title"><span class="sq sq-em" aria-hidden="true"></span>What People Are Building</h2>
+        <span class="side-note mono">not in velocity chart</span>
+      </div>
+      <ol class="rail-rows" id="rail-builds"></ol>
+    </section>
+    </div>
   </main>
 
   <footer class="foot">

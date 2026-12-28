@@ -128,7 +128,11 @@
         '<span class="delta">' + esc(r.metricDisplay || ("+" + g.toLocaleString("en-US"))) + "</span>" +
         "</a></li>";
     }).join("");
-    if (d.rising && d.rising.window) $("#mom-window").textContent = d.rising.window;
+    if (d.rising && d.rising.window) {
+      momWindow = d.rising.window;
+      const win = $("#mom-window");
+      if (win) win.textContent = momWindow;
+    }
 
     const share = d.trafficShare || [];
     const palette = ["#f2f5f8", "#c9d1da", "#9aa5b1", "#6b7480", "#454c56", "#2c3138"];
@@ -152,9 +156,10 @@
     }).join("");
   }
 
+  let momWindow = "";
   function bindMomentumTabs() {
     const foot = {
-      velocity: () => "7-day GitHub star gain" + ($("#mom-window").textContent ? " · " + $("#mom-window").textContent : ""),
+      velocity: () => "7-day GitHub star gain" + (momWindow ? " · " + momWindow : ""),
       share: () => "Share of OpenRouter usage by provider · change vs prior snapshot",
     };
     $$("[data-mom]").forEach((b) => b.addEventListener("click", () => {
@@ -178,11 +183,92 @@
       "</a></li>";
   }
 
+  /* Stories: rich cards in the style of Jacob's personal AI News Desk. */
+  const STORY_DEFAULT = 8;
+  const storyState = { all: [], cat: "All", expanded: false };
+
+  function catKey(c) {
+    const s = String(c || "").toLowerCase();
+    if (s.indexOf("model") === 0) return "models";
+    if (s.indexOf("coding") === 0) return "coding";
+    if (s.indexOf("video") === 0) return "video";
+    if (s.indexOf("business") === 0) return "business";
+    return "other";
+  }
+
+  function storyCard(s, i) {
+    const src = String(s.source || "");
+    const srcCls = /^r\//.test(src) ? " amber" : "";
+    return '<article class="story" data-cat="' + catKey(s.category) + '">' +
+      '<div class="story-meta">' +
+        '<span class="cdot c-' + catKey(s.category) + '" aria-hidden="true"></span>' +
+        '<span class="story-cat">' + esc(s.category) + "</span>" +
+        (s.date ? '<span class="story-date mono">· ' + esc(s.date) + "</span>" : "") +
+        '<span class="story-num mono">' + String(i + 1).padStart(2, "0") + "</span>" +
+      "</div>" +
+      '<h3 class="story-hl"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.headline) + '<span class="ext" aria-hidden="true">↗</span></a></h3>' +
+      (s.summary ? '<p class="story-sum">' + esc(s.summary) + "</p>" : "") +
+      (s.angle ? '<p class="story-angle"><span class="angle-label">Builder angle:</span> ' + esc(s.angle) + "</p>" : "") +
+      '<div class="story-foot">' +
+        '<a class="story-src' + srcCls + '" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(src) + "</a>" +
+        '<a class="story-read" href="' + esc(s.url) + '" target="_blank" rel="noopener">Read source →</a>' +
+      "</div>" +
+    "</article>";
+  }
+
+  function paintStories() {
+    const all = storyState.all;
+    const list = storyState.cat === "All" ? all : all.filter((s) => s.category === storyState.cat);
+    const limit = storyState.expanded || storyState.cat !== "All" ? list.length : Math.min(STORY_DEFAULT, list.length);
+    const shown = list.slice(0, limit);
+    $("#stories").innerHTML = shown.map((s) => storyCard(s, all.indexOf(s))).join("") || '<p class="story-empty">No stories in this category today.</p>';
+    $("#story-shown").textContent = shown.length === all.length
+      ? "Showing all " + all.length + " stories."
+      : "Showing " + shown.length + " of " + all.length + " stories.";
+    const more = $("#story-more");
+    if (storyState.cat !== "All" || list.length <= STORY_DEFAULT) {
+      more.hidden = true;
+    } else {
+      more.hidden = false;
+      more.textContent = storyState.expanded ? "Show fewer stories ↑" : "Show all " + all.length + " stories ↓";
+      more.setAttribute("aria-expanded", String(storyState.expanded));
+    }
+    document.body.dataset.storyview = storyState.expanded && storyState.cat === "All" ? "expanded" : (storyState.cat !== "All" ? "filtered" : "default");
+    $$("#story-filters button").forEach((b) => {
+      const on = b.dataset.cat === storyState.cat;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+
+  function renderStories(d) {
+    const all = d.stories || [];
+    storyState.all = all;
+    const cats = [];
+    all.forEach((s) => { if (s.category && cats.indexOf(s.category) === -1) cats.push(s.category); });
+    $("#story-filters").innerHTML = ["All"].concat(cats).map((c) => {
+      const n = c === "All" ? all.length : all.filter((s) => s.category === c).length;
+      return '<button type="button" data-cat="' + esc(c) + '" aria-pressed="false">' +
+        (c === "All" ? "" : '<span class="cdot c-' + catKey(c) + '" aria-hidden="true"></span>') +
+        esc(c) + ' <span class="count mono">' + n + "</span></button>";
+    }).join("");
+    $("#story-filters").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-cat]");
+      if (!b) return;
+      storyState.cat = b.dataset.cat;
+      paintStories();
+    });
+    $("#story-more").addEventListener("click", () => {
+      storyState.expanded = !storyState.expanded;
+      paintStories();
+      if (!storyState.expanded) $("#feed-stories").scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    $("#c-stories").textContent = all.length;
+    paintStories();
+  }
+
   function renderFeed(d) {
-    const stories = (d.stories || []).slice(0, 6);
-    $("#stories").innerHTML = stories.map((s, i) =>
-      row(i, s.category, "", s.headline, s.url, s.angle || firstSentence(s.summary), "", "", s.source)
-    ).join("");
+    renderStories(d);
 
     // Builds: drop anything already shown in the 7-day velocity widget (top 5 rising repos).
     const shown = new Set(velocityNames);
@@ -203,21 +289,44 @@
     }
     reddit = reddit.slice(0, 6);
     $("#reddit").innerHTML = reddit.map((r, i) =>
-      row(i, r.subreddit, "amber", r.title, r.url, firstSentence(r.consensus), "▲ " + (r.upvotesDisplay || r.upvotes), "amber", (r.comments != null ? r.comments + " comments" : ""))
+      row(i, r.subreddit, "amber", r.title, r.url, r.consensus || "", "▲ " + (r.upvotesDisplay || r.upvotes), "amber", (r.comments != null ? r.comments + " comments" : ""))
     ).join("");
 
-    $("#c-stories").textContent = stories.length;
     $("#c-builds").textContent = builds.length;
     $("#c-reddit").textContent = reddit.length;
+
+    const railItem = (i, tag, tagCls, title, url, detail, metric, metricCls) =>
+      '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' +
+      '<span class="idx">' + String(i + 1).padStart(2, "0") + '</span>' +
+      '<span class="rail-main">' +
+        '<span class="rail-top">' + (tag ? '<span class="tag ' + (tagCls || "") + '">' + esc(tag) + '</span>' : '') +
+        '<span class="rail-title">' + esc(title) + '</span></span>' +
+        (detail ? '<span class="rail-detail">' + esc(detail) + '</span>' : '') +
+      '</span>' +
+      (metric ? '<span class="rail-metric mono ' + (metricCls || "") + '">' + esc(metric) + '</span>' : '') +
+      '</a></li>';
+    const rb = $("#rail-builds");
+    if (rb) rb.innerHTML = builds.map((b, i) => {
+      const src = b.source || "";
+      const cls = /^r\//.test(src) ? "amber" : /HN/.test(src) ? "" : "em";
+      const mcls = /^r\//.test(src) ? "amber" : /stars/i.test(b.metricLabel || "") ? "em" : "";
+      const metric = (b.metricDisplay || "") + (/HN points/.test(b.metricLabel || "") ? " pts" : /upvotes/i.test(b.metricLabel || "") ? " ▲" : "");
+      return railItem(i, src, cls, b.name, b.url, b.description || "", metric, mcls);
+    }).join("");
+    const rr = $("#rail-reddit");
+    if (rr) rr.innerHTML = reddit.map((r, i) =>
+      railItem(i, r.subreddit, "amber", r.title, r.url, r.consensus || "", "▲ " + (r.upvotesDisplay || r.upvotes), "amber")
+    ).join("");
   }
 
   function bindFeedTabs() {
-    const hints = { stories: "Top 6 · builder takeaways", builds: "6 builds · not in velocity chart", reddit: "Top threads · community vibe" };
+    const hints = { stories: "Full summaries · builder angles", builds: "6 builds · not in velocity chart", reddit: "Top threads · community consensus" };
     $$("[data-feed]").forEach((b) => b.addEventListener("click", () => {
       const v = b.dataset.feed;
       $$("[data-feed]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", String(on)); });
       ["stories", "builds", "reddit"].forEach((k) => { $("#feed-" + k).hidden = k !== v; });
       $("#feed-hint").textContent = hints[v];
+      document.body.dataset.feed = v;
     }));
   }
 
@@ -250,6 +359,22 @@
         "</a></li>";
     }).join("");
   }
+  function renderSide(d) {
+    const since = (d.rising && d.rising.sinceYesterday) || [];
+    $("#since").innerHTML = since.map((x) => {
+      const b = String(x.badge || "");
+      const cls = /^(Up|New)/.test(b) ? " em" : "";
+      return '<li><span class="side-kind mono">' + esc(x.kind || "") + '</span>' +
+        '<span class="side-main"><span class="side-title">' + esc(x.title) + '</span><span class="side-detail">' + esc(x.detail || "") + "</span></span>" +
+        (b ? '<span class="side-badge mono' + cls + '">' + esc(b) + "</span>" : "") + "</li>";
+    }).join("");
+    const nm = (d.rising && d.rising.newModels) || [];
+    $("#newmodels").innerHTML = nm.map((x) =>
+      '<li><span class="side-kind mono">' + esc(x.date || "") + '</span>' +
+      '<span class="side-main"><span class="side-title">' + esc(x.title) + '</span><span class="side-detail">' + esc(x.detail || "") + "</span></span></li>"
+    ).join("");
+  }
+
   function bindBoard(items) {
     $$("[data-lb]").forEach((b) => b.addEventListener("click", () => {
       $$("[data-lb]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
@@ -268,6 +393,7 @@
       renderFeed(d);
       bindFeedTabs();
       bindBoard(d.leaderboard || []);
+      renderSide(d);
       document.documentElement.dataset.ready = "1";
     })
     .catch((err) => {
