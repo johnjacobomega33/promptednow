@@ -320,3 +320,5 @@ h1, h2, h3, p { margin: 0; }
   .cmd-links .long { display: none; }
   .cmd-links .short { display: inline; }
 }
+
+.cmd-links a[aria-current="page"] { color: #fff; border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); }
