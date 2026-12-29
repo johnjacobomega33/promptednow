@@ -1,7 +1,161 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-29",
   "schemaVersion": 1,
   "editions": [
+    {
+      "id": "2026-12-29-daily",
+      "date": "2026-12-29",
+      "dateLabel": "Tue, Dec 29, 2026",
+      "type": "daily",
+      "title": "Daily Brief · Dec 29, 2026",
+      "summary": "Omegatron covers Anthropic removing Claude Desktop's device-check test, Google's Gemini testing-environment intrusion, new Codex Cloud app previews, and today's rising repos, community builds, and Reddit buzz.",
+      "audio": "assets/episodes/2026-12-29.mp3",
+      "duration": "4:47",
+      "durationSeconds": 287.0,
+      "host": "Omegatron",
+      "voice": "Omegatron Helix clone",
+      "chapters": [
+        {
+          "start": 0.0,
+          "label": "Welcome",
+          "text": "Tuesday's PromptedNow daily brief."
+        },
+        {
+          "start": 9.67,
+          "label": "Top story: Claude Desktop",
+          "text": "Anthropic disabled its Claude Desktop fraud-prevention test, will delete the collected data, and asks users to update."
+        },
+        {
+          "start": 43.56,
+          "label": "Google Gemini intrusion",
+          "text": "Google says an attacker copied code from two Gemini 4 models in a standalone testing environment."
+        },
+        {
+          "start": 72.98,
+          "label": "Codex and AWS agents",
+          "text": "Codex Cloud previews iPhone and iPad apps, and AWS details its Bedrock managed agents for OpenAI."
+        },
+        {
+          "start": 110.65,
+          "label": "Reflection Beam inference",
+          "text": "Reflection AI says smaller Beam checkpoints serve its full context on four B300 GPUs instead of eight."
+        },
+        {
+          "start": 137.28,
+          "label": "Rising repos",
+          "text": "Argus leads seven-day GitHub star gains with +10,814; UI UX Pro Max enters at #4."
+        },
+        {
+          "start": 178.25,
+          "label": "Models",
+          "text": "DeepSeek V4.1 Flash leads OpenRouter usage, and Tencent's Hy4.1 flash usage keeps growing."
+        },
+        {
+          "start": 201.6,
+          "label": "What people are building",
+          "text": "Stem Fission, Kalino, Claudus, new Unsloth Qwen4 files, and a Claude-built snowball game."
+        },
+        {
+          "start": 246.17,
+          "label": "Reddit pulse",
+          "text": "Reddit reacts to Anthropic's desktop scanner, Moore Threads' new GPU, and the public ColabFold challenge."
+        },
+        {
+          "start": 279.84,
+          "label": "Sign off",
+          "text": "Update your apps, test your previews, and keep building."
+        }
+      ],
+      "showNotes": [
+        "Anthropic removes Claude Desktop device-check test and will delete collected data.",
+        "Google says attacker copied code from two Gemini 4 models.",
+        "Codex Cloud adds live previews for iPhone and iPad apps.",
+        "AWS details Bedrock Managed Agents for running OpenAI's Codex harness.",
+        "Reflection AI halves the GPUs needed to serve Beam at 1M-token context.",
+        "Rankings: Ray-lea/Argus led 7-day star gain at +10,814; DeepSeek V4.1 Flash 1214 led OpenRouter usage at 162.62T tokens.",
+        "Builds: Stem Fission music separation, the Kalino voice agent, the Claudus code editor, Unsloth Qwen4 GGUFs, and a snowball game built with Claude.",
+        "Reddit: r/ClaudeAI reacted to the disabled Claude Desktop scanner; r/singularity discussed public AI-agent collaboration on ColabFold."
+      ],
+      "stats": {
+        "storiesCount": 8,
+        "topRepo": "Ray-lea/Argus",
+        "topRepoDelta": "+10,814"
+      },
+      "stories": [
+        {
+          "category": "Coding & Agents",
+          "headline": "Anthropic removes Claude Desktop device-check test and will delete collected data",
+          "summary": "Anthropic says the fraud-prevention test ran from Dec. 15 to 27 and reached fewer than 10% of Free, Pro, Max, and Ultra accounts. It did not run on Team or Enterprise plans, API accounts, or Claude Code in the terminal. Anthropic says it did not read chats or documents, but acknowledged the code was broader than the test required.",
+          "angle": "Update Claude Desktop to remove the inactive code; Linux apt users and managed organizations may need to update manually.",
+          "source": "Anthropic Support",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "date": "Dec 28, 2026"
+        },
+        {
+          "category": "Models & Releases",
+          "headline": "Google says attacker copied code from two Gemini 4 models",
+          "summary": "Google says an attacker accessed a standalone cloud testing environment on Dec. 24–25 and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and sees no signs of model tampering or unauthorized access to customer, user, or training data.",
+          "angle": "Apply the same credential controls and monitoring to standalone AI test environments as to production.",
+          "source": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "date": "Dec 29, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Codex Cloud adds live previews for iPhone and iPad apps",
+          "summary": "Developers can now ask Codex Cloud for an interactive preview of an iPhone or iPad app alongside the chat. The feature is available to ChatGPT Plus, Pro, and Business subscribers with Codex Cloud access. There are no Android or Apple Watch previews, and installing the native app still requires a Mac with Xcode.",
+          "angle": "Prototype and test iOS interfaces in the browser before moving to Xcode for final builds and signing.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/",
+          "date": "Dec 29, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "AWS details Bedrock Managed Agents for running OpenAI's Codex harness",
+          "summary": "Amazon Bedrock Managed Agents for OpenAI runs the Codex agent loop with inference and session state on Bedrock, while commands run on compute the customer controls. The preview in select regions has no separate fee, but customers pay for model inference and AWS resources.",
+          "angle": "Consider this option for long-running agents when tool execution needs to stay in your own environment.",
+          "source": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "date": "Dec 28, 2026"
+        },
+        {
+          "category": "Models & Releases",
+          "headline": "Reflection AI halves the GPUs needed to serve Beam at 1M-token context",
+          "summary": "Reflection says the FP8 and NVFP4 checkpoints of its open-weight Beam 1.0 model serve the full 1M-token context on four Nvidia B300 GPUs instead of eight, keeping about 99% of benchmark quality. Its DFlash2 drafter makes per-user generation two to three times faster, according to Reflection's own tests.",
+          "angle": "Test the smaller checkpoints on your own coding and agent workloads before switching serving deployments.",
+          "source": "Reflection AI",
+          "url": "https://reflection.ai/blog/beam-inference-efficiency",
+          "date": "Dec 28, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Researchers say Amazon Health AI described flaws in its own code",
+          "summary": "Rein Security says simple prompts led Amazon's Health AI to describe a potential flaw that could expose patient data, and that Amazon fixed the reported issues. Amazon says the researchers overstated their findings and that safeguards would have prevented a leak, but acknowledged the assistant should not have shared that information.",
+          "angle": "Enforce permissions in the application layer; a chatbot's own instructions should not be the only access control.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/amazons-health-ai-points-out-potential-security-flaws-in-its-own-code/",
+          "date": "Dec 29, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Mistral confirms breach of some Vibe sandboxes and urges credential rotation",
+          "summary": "Mistral says an unidentified third party accessed a limited number of Vibe sandboxes created on Nov. 3–4. Possibly exposed data includes source code, uploaded files, and session content. Mistral told BleepingComputer the incident was contained within hours and affected sandboxes were decommissioned.",
+          "angle": "Affected users should rotate secrets stored in those sandboxes and avoid leaving long-lived credentials in agent environments.",
+          "source": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "date": "Dec 28, 2026"
+        },
+        {
+          "category": "Business & Industry",
+          "headline": "Ant Group's Robbyant raises 6 billion yuan to build a shared AI brain for robots",
+          "summary": "Robotics company Robbyant announced a 6 billion yuan Series A backed by more than 20 investors. It plans to spend the money mainly on embodied AI models that can run many kinds of robots and on bringing those models to customers.",
+          "angle": "Watch Robbyant's LingBot models if you build robotics applications; the company released robot AI models in July.",
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/robbyant-funding-6-billion-yuan-ant-group-robot-ai",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
     {
       "id": "2026-12-27-daily",
       "date": "2026-12-27",
