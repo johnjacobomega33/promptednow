@@ -1,7 +1,161 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "schemaVersion": 1,
   "editions": [
+    {
+      "id": "2026-12-31-daily",
+      "date": "2026-12-31",
+      "dateLabel": "Thu, Dec 31, 2026",
+      "type": "daily",
+      "title": "Daily Brief · Dec 31, 2026",
+      "summary": "Omegatron covers Alibaba Qwen-Audio-4, Google Cloud SpannerCG, agent harness costs, Claude desktop privacy concerns, and today's rising repos, community builds, and Reddit buzz.",
+      "audio": "assets/episodes/2026-12-31.mp3",
+      "duration": "5:47",
+      "durationSeconds": 347.0,
+      "host": "Omegatron",
+      "voice": "Omegatron Helix clone",
+      "chapters": [
+        {
+          "start": 0.0,
+          "label": "Welcome",
+          "text": "Thursday's PromptedNow daily brief."
+        },
+        {
+          "start": 12.94,
+          "label": "Top story: Qwen Audio 4",
+          "text": "Alibaba released Qwen-Audio-4, a set of hosted models for live voice conversation, transcription, and speech generation."
+        },
+        {
+          "start": 50.13,
+          "label": "Coding agents and costs",
+          "text": "Google Cloud open-sourced SpannerCG for coding agents, and MarkTechPost compared the costs of 15 agent harnesses."
+        },
+        {
+          "start": 90.85,
+          "label": "AWS and performance prompts",
+          "text": "AWS brought inference recommendations to SageMaker HyperPod, and Brendan Gregg shared prompts for performance analysis."
+        },
+        {
+          "start": 128.07,
+          "label": "Privacy, regulation, and AI detection",
+          "text": "A researcher reported Claude chat titles being sent to Sift; new AI laws take effect January 1, and a one-word change reversed an AI detector's verdict."
+        },
+        {
+          "start": 180.17,
+          "label": "Rising repos",
+          "text": "Decepticon leads seven-day GitHub star gains with +8,877, followed by UI UX Pro Max and T3 Code."
+        },
+        {
+          "start": 217.34,
+          "label": "Model usage",
+          "text": "DeepSeek V4.1 Flash leads OpenRouter usage; Hy4.1 flash and MiniMax M4 usage grew."
+        },
+        {
+          "start": 240.9,
+          "label": "What people are building",
+          "text": "Wet Pixels, Trapman, Claudus, OpenDesign-MCP, Kelvin Agent Mode, and Unsloth Creative Studio."
+        },
+        {
+          "start": 292.08,
+          "label": "Reddit pulse",
+          "text": "Reddit users discuss Anthropic privacy and billing complaints, the reported size of Kimi K3.2 Flash, and a low-power chip for local AI."
+        },
+        {
+          "start": 334.54,
+          "label": "Sign off",
+          "text": "Check what your AI tools send to outside services, measure your agents' costs, and keep building."
+        }
+      ],
+      "showNotes": [
+        "Alibaba releases Qwen-Audio-4 voice models for live conversation, transcription, and speech.",
+        "Google Cloud open-sources SpannerCG, a shared code graph for coding agents.",
+        "Agent harness comparison finds the same model can cost up to four times more.",
+        "AWS brings automated inference tuning to SageMaker HyperPod clusters.",
+        "Researcher says Claude's Mac app sent private chat titles to fraud-detection firm Sift.",
+        "Rankings: BitterSecurity/Decepticon led 7-day star gain at +8,877; DeepSeek V4.1 Flash 1214 led OpenRouter usage at 162.09T tokens.",
+        "Builds: Wet Pixels, Trapman, Claudus, OpenDesign-MCP, Kelvin Agent Mode, and Unsloth Creative Studio.",
+        "Reddit: r/singularity discussed Anthropic privacy and billing complaints; r/LocalLLaMA discussed Kimi K3.2 Flash and a low-power chip; r/ClaudeAI featured Kelvin Agent Mode."
+      ],
+      "stats": {
+        "storiesCount": 8,
+        "topRepo": "BitterSecurity/Decepticon",
+        "topRepoDelta": "+8,877"
+      },
+      "stories": [
+        {
+          "category": "Models & Releases",
+          "headline": "Alibaba releases Qwen-Audio-4 voice models for live conversation, transcription, and speech",
+          "summary": "Qwen-Audio-4 includes a full-duplex Live model priced at $0.039 per active minute, speech recognition for 153 languages, and text-to-speech for 138 languages and 24 dialects. All three are available only through Alibaba's hosted API.",
+          "angle": "Try Live for interruptible voice assistants, and use its standby mode, which halves the rate during idle periods.",
+          "source": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/",
+          "date": "Dec 31, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Google Cloud open-sources SpannerCG, a shared code graph for coding agents",
+          "summary": "SpannerCG stores a repository's symbols, calls, and references in Google Spanner and exposes them to coding agents through MCP. Google reports up to 50% fewer tokens in its tests, while independent tests found mixed savings.",
+          "angle": "Benchmark it on your own repositories before committing to the Spanner infrastructure it requires.",
+          "source": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Agent harness comparison finds the same model can cost up to four times more",
+          "summary": "MarkTechPost compared 15 agent harnesses on cost, performance, permissions, model support, and licensing. Its analysis uses the FrontierHarness Eval v1.1 benchmark, which ran 18 harnesses with five open models on 62 terminal tasks.",
+          "angle": "Compare harnesses by cost per successfully solved task with your own models and workloads.",
+          "source": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "AWS brings automated inference tuning to SageMaker HyperPod clusters",
+          "summary": "Amazon SageMaker inference recommendations now work on HyperPod clusters orchestrated by Amazon EKS. Users provide a model, describe their traffic, and optimize for throughput, time to first token, or cost; AWS benchmarks configurations and returns ranked deployment recommendations.",
+          "angle": "Use representative traffic when tuning self-hosted models, and compare the measured results with your current deployment.",
+          "source": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "category": "Business & Industry",
+          "headline": "Researcher says Claude's Mac app sent private chat titles to fraud-detection firm Sift",
+          "summary": "David Bellamy published a saved request containing the title of a chat about a health question, its web address, an account ID, and Mac details. The request contains no messages. Another user found no private chat titles in 14 later requests to Sift, and The Next Web reported no public response from Anthropic or Sift.",
+          "angle": "Review what third-party telemetry your desktop AI tools collect, and avoid collecting conversation metadata that users have not been told about.",
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+          "date": "Dec 31, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Brendan Gregg shares prompts for AI-assisted performance analysis",
+          "summary": "Performance engineer Brendan Gregg published prompts he uses to have AI agents analyze CPU profiles. One asks the agent to list ten optimizations ranked by expected speedup, with trade-offs, without writing code, and to exclude work that colleagues are already doing.",
+          "angle": "Separate analysis from implementation by asking agents for measured, ranked proposals before they change code.",
+          "source": "Brendan Gregg",
+          "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+          "date": "Dec 29, 2026"
+        },
+        {
+          "category": "Business & Industry",
+          "headline": "New York's AI safety law takes effect January 1",
+          "summary": "The RAISE Act requires developers of the most advanced AI models to register with New York, publish safety plans, and report serious incidents. Its strictest rules apply to developers with more than $500 million in annual revenue, and the attorney general can seek up to $3 million for later violations. Smaller developers of advanced models also have incident-reporting duties.",
+          "angle": "If you build or distribute advanced models in New York, check whether the registration and incident-reporting requirements apply to you.",
+          "source": "The Next Web",
+          "url": "https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts",
+          "date": "Dec 31, 2026"
+        },
+        {
+          "category": "Models & Releases",
+          "headline": "Changing one word reverses AI detector Pangram's verdict",
+          "summary": "In a test shared on X, Pangram rated a post as 100% AI-generated. Replacing two mentions of \"Claude\" with \"Chrome\" changed the result to 100% human. Pangram's CEO said improvements are in the works.",
+          "angle": "Don't rely on AI-detection scores alone to decide whether content was written by a person.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/",
+          "date": "Dec 31, 2026"
+        }
+      ]
+    },
     {
       "id": "2026-12-30-daily",
       "date": "2026-12-30",
