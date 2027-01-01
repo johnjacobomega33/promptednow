@@ -1,7 +1,152 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "schemaVersion": 1,
   "editions": [
+    {
+      "id": "2027-01-01-daily",
+      "date": "2027-01-01",
+      "dateLabel": "Fri, Jan 1, 2027",
+      "type": "daily",
+      "title": "Daily Brief · Jan 1, 2027",
+      "summary": "Omegatron covers the Grok 5 beta, River AI's open-weight model, lower-cost coding agents, OpenAI and Anthropic privacy disclosures, and today's rising repos, community builds, and Reddit buzz.",
+      "audio": "assets/episodes/2027-01-01.mp3",
+      "duration": "5:44",
+      "durationSeconds": 343.6,
+      "host": "Omegatron",
+      "voice": "Omegatron Helix clone",
+      "chapters": [
+        {
+          "start": 0.0,
+          "label": "Welcome",
+          "text": "Friday's New Year's Day PromptedNow daily brief."
+        },
+        {
+          "start": 11.38,
+          "label": "Top story: Grok 5",
+          "text": "SpaceXSI launched Grok 5 in beta for coding, engineering, and knowledge work."
+        },
+        {
+          "start": 44.78,
+          "label": "Open weights and video research",
+          "text": "River AI released River-1-Base, and CMU researchers introduced a way to edit video generation without retraining."
+        },
+        {
+          "start": 87.33,
+          "label": "Coding agent tips",
+          "text": "A preprint found runtime guidance improved low-cost coding models, and a developer described giving coding agents separate Git identities."
+        },
+        {
+          "start": 128.47,
+          "label": "AI privacy disclosures",
+          "text": "OpenAI disabled a desktop feature that uploaded local code despite opt-outs, and Anthropic disclosed accidentally sharing Claude page URLs and titles with Sift."
+        },
+        {
+          "start": 178.41,
+          "label": "Rising repos",
+          "text": "dsh-Go leads seven-day GitHub star gains with +10,032, followed by Agent Sprite Forge and Agent-Reach."
+        },
+        {
+          "start": 214.22,
+          "label": "Model usage",
+          "text": "DeepSeek V4.1 Flash leads OpenRouter usage; Kimi K3.2 Flash moved up to eleventh."
+        },
+        {
+          "start": 234.5,
+          "label": "What people are building",
+          "text": "Wet Pixels, Bleed, Unslop Dashboard, Hardwire, Kanti TTS, Stem Fission, and Reddit projects for ASCII art and a 3D-printed phone holder."
+        },
+        {
+          "start": 293.1,
+          "label": "Reddit pulse",
+          "text": "Reddit users discuss Claude privacy, a large Mac Studio cluster, River AI's model, and local agent harnesses."
+        },
+        {
+          "start": 331.94,
+          "label": "Sign off",
+          "text": "Start the year by testing cheaper models with better verification and reviewing AI privacy settings."
+        }
+      ],
+      "showNotes": [
+        "SpaceXSI launches Grok 5 in beta for coding, engineering, and knowledge work.",
+        "OpenAI disables desktop feature that uploaded local code despite analytics opt-outs.",
+        "Anthropic discloses accidental sharing of Claude page URLs and titles with Sift.",
+        "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model.",
+        "Runtime guidance raises low-cost coding models' pass rates by 18.5 points.",
+        "Rankings: ccch1mneyyy/dsh-Go led 7-day star gain at +10,032; DeepSeek V4.1 Flash 1214 led OpenRouter usage at 164.22T tokens.",
+        "Builds: Wet Pixels, Bleed, Unslop Dashboard, Kanti TTS, Stem Fission, and Japanese ASCII art models.",
+        "Reddit: r/ClaudeAI discussed Anthropic's sharing of chat titles and showcased Claude projects; r/LocalLLaMA discussed local hardware, River AI, and Ajax-9B; r/singularity featured a self-driving video."
+      ],
+      "stats": {
+        "storiesCount": 7,
+        "topRepo": "ccch1mneyyy/dsh-Go",
+        "topRepoDelta": "+10,032"
+      },
+      "stories": [
+        {
+          "category": "Models & Releases",
+          "headline": "SpaceXSI launches Grok 5 in beta for coding, engineering, and knowledge work",
+          "summary": "Grok 5 scored 60 on Artificial Analysis' Intelligence Index, up 25 points from Grok 4.7, and solved 68% of Terminal-Bench 4.1 tasks. Developers can apply for beta access, and the official announcement says API pricing is 50% off during the beta.",
+          "angle": "If you get beta access, compare Grok 5 against your current coding model on real terminal tasks before relying on benchmark rankings.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+          "date": "Jan 1, 2027"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "OpenAI disables desktop feature that uploaded local code despite analytics opt-outs",
+          "summary": "OpenAI's ChatGPT and Codex desktop app sent Git diffs and new project files to an analytics server even when users disabled analytics. OpenAI confirmed the bug, disabled the feature, and said its servers now discard these events.",
+          "angle": "Keep credentials out of working repositories and add secret files to .gitignore; rotate any secrets that may have been exposed.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+          "date": "Jan 1, 2027"
+        },
+        {
+          "category": "Business & Industry",
+          "headline": "Anthropic discloses accidental sharing of Claude page URLs and titles with Sift",
+          "summary": "Anthropic said it accidentally shared page URLs and the titles of chats, projects, and artifacts from Claude on the web and desktop with fraud detection provider Sift between June 2024 and December 2026. It says full conversations and API data were not shared and that it is working with Sift to delete the data.",
+          "angle": "Audit what URLs and page metadata your own apps send to third-party vendors, and avoid putting user content into URLs.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+          "date": "Jan 1, 2027"
+        },
+        {
+          "category": "Models & Releases",
+          "headline": "River AI releases River-1-Base, a 2.66-trillion-parameter open-weight model",
+          "summary": "River-1-Base has 52.8 billion active parameters and a one-million-token context. River, co-founded by Igor Babuschkin, says four people built it in about 60 days; its license requires downstream models to carry \"River\" in their names.",
+          "angle": "Check the license and hardware requirements before adapting it; Simon Willison notes the model occupies 5.32 TB on Hugging Face.",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "date": "Dec 31, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Runtime guidance raises low-cost coding models' pass rates by 18.5 points",
+          "summary": "In the Workhorses preprint, a lightweight guidance layer around the Pi coding agent raised average coding pass rates across seven model routes without training weights or calling a larger model. The authors say the cheaper models' leads over Claude Opus 5.5 were not statistically significant.",
+          "angle": "Require coding agents to check their diff and pass relevant tests after their final edit before declaring a task complete.",
+          "source": "Pathguided",
+          "url": "https://pathguided.com/reports/workhorses",
+          "date": "Dec 31, 2026"
+        },
+        {
+          "category": "Models & Releases",
+          "headline": "CMU method lets an LLM steer video generation without retraining",
+          "summary": "Carnegie Mellon University's Latent Space Programming has a language model write code that changes a generative model's internal states while keeping its weights frozen. The researchers report MiniMax-H3 rose from 39.8% to 64.9% on Physics-IQ Verified.",
+          "angle": "This approach needs access to a model's internal states, so watch for public code and test it with open-weight models when available.",
+          "source": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/31/cmu-latent-space-programming-minimax-h3/",
+          "date": "Dec 31, 2026"
+        },
+        {
+          "category": "Coding & Agents",
+          "headline": "Developer gives coding agents a separate identity for commits and pushes",
+          "summary": "In a blog post shared on Hacker News, a developer describes how his Pact harness lets agents commit as a separate GitHub bot account. A broker on the host signs commits, keeping the bot's private SSH key out of the agents' containers.",
+          "angle": "Use a separate, limited account for autonomous coding agents so their changes are distinguishable from your own.",
+          "source": "alexghr.me",
+          "url": "https://www.alexghr.me/blog/coding-agent-identity/",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-daily",
       "date": "2026-12-31",
